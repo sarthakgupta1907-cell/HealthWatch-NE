@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HealthWatch NE — Smart Community Health Monitoring and Early Warning System for Water-Borne Diseases in Rural Northeast India (SIH 2026 - SIH26-01)." />
+  <meta name="theme-color" content="#1e3a5f" />
+  <title>HealthWatch NE — Early Warning System for Water-Borne Diseases | SIH 2026</title>
+
+  <!-- Accessible Typography: Atkinson Hyperlegible -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+
+  <!-- Scalable SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Atkinson Hyperlegible"', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            gov: {
+              navy: '#1e3a5f',
+              dark: '#12253f',
+              light: '#2a5284',
+              surface: '#f8fafc',
+              border: '#e2e8f0',
+              accent: '#0284c7'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Project Stylesheet -->
+  <link rel="stylesheet" href="./src/css/styles.css" />
+</head>
+<body class="min-h-full flex flex-col antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <!-- =========================================================================
+       GOVERNMENT BANNER & TOP NAVBAR
+  ========================================================================== -->
+  <header class="sticky top-0 z-40 bg-[#1e3a5f] text-white shadow-md border-b border-sky-900/40">
+    <!-- National Portal Sub-header -->
+    <div class="bg-[#12253f] py-1 px-4 sm:px-6 text-xs border-b border-sky-950 flex justify-between items-center text-slate-300">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
+        <span class="font-medium tracking-wide">Government of India &middot; Ministry of Health &amp; Family Welfare</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-4 text-slate-400">
+        <span>Smart India Hackathon 2026</span>
+        <span class="text-sky-400 font-mono font-semibold">SIH26-01</span>
+      </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Identity -->
+        <a href="#dashboard" onclick="HealthWatchApp.switchTab('dashboard'); return false;" class="flex items-center gap-3 rounded-lg focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-white text-[#1e3a5f] flex items-center justify-center shadow-inner font-bold flex-shrink-0">
+            <svg class="w-6 h-6 text-[#1e3a5f]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2v20M2 12h20" />
+              <path d="M12 6a3 3 0 0 1 3 3c0 2-3 5-3 5s-3-3-3-5a3 3 0 0 1 3-3z" fill="#0284c7" stroke="#0284c7" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xl font-bold tracking-tight text-white leading-none">HealthWatch NE</span>
+              <span class="bg-sky-400/20 text-sky-200 text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full border border-sky-400/30">Rural Surveillance</span>
+            </div>
+            <p class="text-xs text-sky-200/80 leading-none mt-1 hidden sm:block">Early Warning System for Water-Borne Disease Outbreaks</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1 h-full" aria-label="Main Navigation">
+          <button type="button" onclick="HealthWatchApp.switchTab('dashboard')" id="nav-dashboard" class="nav-btn active-tab px-4 h-full flex items-center gap-2 text-sm font-semibold text-slate-100 hover:text-white hover:bg-white/10" aria-current="page">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+            Dashboard
+          </button>
+          <button type="button" onclick="HealthWatchApp.switchTab('alerts')" id="nav-alerts" class="nav-btn px-4 h-full flex items-center gap-2 text-sm font-semibold text-slate-100 hover:text-white hover:bg-white/10">
+            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+            Alerts
+            <span id="nav-alert-count" class="bg-rose-600 text-white text-xs px-1.5 py-0.2 rounded-full font-bold ml-0.5">17</span>
+          </button>
+          <button type="button" onclick="HealthWatchApp.switchTab('villages')" id="nav-villages" class="nav-btn px-4 h-full flex items-center gap-2 text-sm font-semibold text-slate-100 hover:text-white hover:bg-white/10">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+            Villages
+          </button>
+          <button type="button" onclick="HealthWatchApp.switchTab('report')" id="nav-report" class="nav-btn px-4 h-full flex items-center gap-2 text-sm font-semibold text-slate-100 hover:text-white hover:bg-white/10">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+            Report
+          </button>
+        </nav>
+
+        <!-- Quick Action & Mobile Trigger -->
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="HealthWatchApp.switchTab('report')" class="hidden sm:inline-flex items-center gap-1.5 bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition shadow-sm active:scale-95 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+            Quick Report
+          </button>
+
+          <button type="button" onclick="HealthWatchApp.toggleMobileNav()" id="mobile-menu-trigger" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 text-slate-200 hover:text-white hover:bg-white/10 rounded-lg cursor-pointer" aria-label="Toggle navigation menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#12253f] border-t border-sky-950 px-4 pt-2 pb-4 space-y-1">
+      <button type="button" onclick="HealthWatchApp.switchTab('dashboard'); HealthWatchApp.toggleMobileNav()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-sky-800/40 flex items-center gap-3">
+        <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+        Dashboard
+      </button>
+      <button type="button" onclick="HealthWatchApp.switchTab('alerts'); HealthWatchApp.toggleMobileNav()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-sky-800/40 flex items-center justify-between">
+        <span class="flex items-center gap-3">
+          <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+          Alert Feed
+        </span>
+        <span id="mobile-alert-count" class="bg-rose-600 text-white text-xs px-2 py-0.5 rounded-full font-bold">17</span>
+      </button>
+      <button type="button" onclick="HealthWatchApp.switchTab('villages'); HealthWatchApp.toggleMobileNav()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-sky-800/40 flex items-center gap-3">
+        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+        Village Health Profiles
+      </button>
+      <button type="button" onclick="HealthWatchApp.switchTab('report'); HealthWatchApp.toggleMobileNav()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-sky-800/40 flex items-center gap-3">
+        <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+        Report a Health Concern
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN CONTENT CONTAINER
+  ========================================================================== -->
+  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 focus:outline-none" tabindex="-1">
+
+    <!-- =======================================================================
+         PAGE 1: DASHBOARD
+    ======================================================================== -->
+    <section id="section-dashboard" class="page-section active space-y-6" aria-label="Dashboard Overview">
+      <!-- Header & Live Surveillance Status -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Regional Surveillance Dashboard</h1>
+          <p class="text-sm text-slate-600 mt-1">Real-time water quality tracking and epidemiological telemetry across Northeast India</p>
+        </div>
+        <div class="flex items-center gap-2 self-start sm:self-auto bg-white border border-slate-200 shadow-sm px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+          <span>System Active &bull; Automated 15-min sync</span>
+        </div>
+      </div>
+
+      <!-- 4 Stat Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Stat 1: Total Villages Monitored -->
+        <div class="pro-card bg-white rounded-xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 tracking-wider uppercase">Total Villages Monitored</span>
+            <div class="w-9 h-9 rounded-lg bg-sky-50 flex items-center justify-center text-sky-700">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+            </div>
+          </div>
+          <div class="mt-4 flex items-baseline justify-between">
+            <span id="stat-villages" class="text-3xl sm:text-4xl font-extrabold text-slate-900">124</span>
+            <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg>
+              +8 this month
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Coverage across 5 NE states</p>
+        </div>
+
+        <!-- Stat 2: Active Alerts -->
+        <div class="pro-card bg-white rounded-xl p-5 border border-rose-100 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-rose-800 tracking-wider uppercase">Active Alerts</span>
+            <div class="w-9 h-9 rounded-lg bg-rose-50 flex items-center justify-center text-rose-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+            </div>
+          </div>
+          <div class="mt-4 flex items-baseline justify-between">
+            <span id="stat-active-alerts" class="text-3xl sm:text-4xl font-extrabold text-rose-600">17</span>
+            <span class="inline-flex items-center gap-1 text-xs font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V5a1 1 0 012 0v7.586l2.293-2.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              +3 today
+            </span>
+          </div>
+          <p class="text-xs text-rose-600/80 mt-2 font-medium">Rapid containment desk active</p>
+        </div>
+
+        <!-- Stat 3: Cases This Week -->
+        <div class="pro-card bg-white rounded-xl p-5 border border-amber-100 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-800 tracking-wider uppercase">Cases This Week</span>
+            <div class="w-9 h-9 rounded-lg bg-amber-50 flex items-center justify-center text-amber-700">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+            </div>
+          </div>
+          <div class="mt-4 flex items-baseline justify-between">
+            <span id="stat-weekly-cases" class="text-3xl sm:text-4xl font-extrabold text-amber-600">43</span>
+            <span class="inline-flex items-center gap-1 text-xs font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V5a1 1 0 012 0v7.586l2.293-2.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              +11 vs last week
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Tracked across rural PHCs</p>
+        </div>
+
+        <!-- Stat 4: Resolved Cases -->
+        <div class="pro-card bg-white rounded-xl p-5 border border-emerald-100 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-800 tracking-wider uppercase">Resolved Cases</span>
+            <div class="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-700">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            </div>
+          </div>
+          <div class="mt-4 flex items-baseline justify-between">
+            <span id="stat-resolved-cases" class="text-3xl sm:text-4xl font-extrabold text-emerald-700">312</span>
+            <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg>
+              +24 treated
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">87.8% containment recovery rate</p>
+        </div>
+      </div>
+
+      <!-- Priority Outbreak Alerts & Regional Hotspot Map -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Active Alerts (7 cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="flex h-3 w-3 relative" aria-hidden="true">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-rose-600"></span>
+              </span>
+              <h2 class="text-lg font-bold text-slate-900">Active Alerts</h2>
+            </div>
+            <button type="button" onclick="HealthWatchApp.switchTab('alerts')" class="text-xs font-bold text-sky-700 hover:text-sky-900 hover:underline flex items-center gap-1 cursor-pointer">
+              View All Alerts &rarr;
+            </button>
+          </div>
+
+          <div id="dashboard-priority-alerts" class="space-y-3">
+            <!-- Dynamically populated by app.js -->
+          </div>
+        </div>
+
+        <!-- Right: Interactive Geospatial Map Placeholder (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <svg class="w-5 h-5 text-sky-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+              Regional Hotspot Map
+            </h2>
+            <span class="text-xs text-slate-500 font-medium">Click state to filter alerts</span>
+          </div>
+
+          <div class="flex-1 bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 rounded-xl p-5 border-2 border-dashed border-emerald-400/50 shadow-md text-white relative overflow-hidden flex flex-col justify-between min-h-[300px]">
+            <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 400 300" fill="none" aria-hidden="true">
+              <path d="M50 120 C100 80, 180 150, 240 100 S320 180, 380 140" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 4" />
+              <path d="M40 200 C120 160, 200 240, 300 200 S360 260, 400 220" stroke="#38bdf8" stroke-width="1" />
+              <circle cx="110" cy="115" r="30" stroke="#ef4444" stroke-width="1" stroke-dasharray="2 2" />
+              <circle cx="270" cy="140" r="40" stroke="#f59e0b" stroke-width="1" stroke-dasharray="2 2" />
+            </svg>
+
+            <div class="relative z-10 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-bold tracking-widest text-sky-400 uppercase">Interactive Map</span>
+                <p class="text-sm font-semibold text-slate-100 mt-0.5">&#x1F4CD; Interactive Map &mdash; Northeast India Region</p>
+              </div>
+              <span class="bg-sky-500/20 text-sky-300 text-xs px-2.5 py-1 rounded-md border border-sky-400/30 font-medium">8 Sub-centers</span>
+            </div>
+
+            <div class="relative z-10 my-5 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <button type="button" onclick="HealthWatchApp.filterByState('Meghalaya')" class="text-left bg-white/10 hover:bg-rose-500/20 hover:border-rose-400/60 transition p-2.5 rounded-lg border border-white/10 backdrop-blur-sm cursor-pointer group">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-white group-hover:text-rose-300">Meghalaya</span>
+                  <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping" aria-hidden="true"></span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-1">5 Hotspots &bull; High</div>
+              </button>
+
+              <button type="button" onclick="HealthWatchApp.filterByState('Nagaland')" class="text-left bg-white/10 hover:bg-amber-500/20 hover:border-amber-400/60 transition p-2.5 rounded-lg border border-white/10 backdrop-blur-sm cursor-pointer group">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-white group-hover:text-amber-300">Nagaland</span>
+                  <span class="w-2 h-2 rounded-full bg-amber-400" aria-hidden="true"></span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-1">4 Hotspots &bull; Med</div>
+              </button>
+
+              <button type="button" onclick="HealthWatchApp.filterByState('Manipur')" class="text-left bg-white/10 hover:bg-emerald-500/20 hover:border-emerald-400/60 transition p-2.5 rounded-lg border border-white/10 backdrop-blur-sm cursor-pointer group">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-white group-hover:text-emerald-300">Manipur</span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-1">8 Hotspots &bull; Active</div>
+              </button>
+
+              <button type="button" onclick="HealthWatchApp.filterByState('Mizoram')" class="text-left bg-white/10 hover:bg-sky-500/20 hover:border-sky-400/60 transition p-2.5 rounded-lg border border-white/10 backdrop-blur-sm cursor-pointer group">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-white group-hover:text-sky-300">Mizoram</span>
+                  <span class="w-2 h-2 rounded-full bg-sky-400" aria-hidden="true"></span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-1">3 Hotspots &bull; Stable</div>
+              </button>
+
+              <button type="button" onclick="HealthWatchApp.switchTab('alerts')" class="text-left bg-white/10 hover:bg-purple-500/20 hover:border-purple-400/60 transition p-2.5 rounded-lg border border-white/10 backdrop-blur-sm cursor-pointer group sm:col-span-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-white group-hover:text-purple-300">All NE River Corridors</span>
+                  <span class="w-2 h-2 rounded-full bg-purple-400" aria-hidden="true"></span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-1">6 Monitored Tributaries &bull; View Full Registry</div>
+              </button>
+            </div>
+
+            <div class="relative z-10 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+              <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500" aria-hidden="true"></span> High Risk</span>
+              <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400" aria-hidden="true"></span> Warning</span>
+              <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span> Controlled</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Visualization Analytics Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 shadow-sm p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">7-Day Outbreak vs. Containment Trend</h2>
+              <p class="text-xs text-slate-500">Daily reported water-borne illness cases against resolved discharges</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-semibold">
+              <span class="inline-flex items-center gap-1.5 text-rose-700"><span class="w-2.5 h-2.5 rounded-sm bg-rose-600" aria-hidden="true"></span> Reported</span>
+              <span class="inline-flex items-center gap-1.5 text-emerald-700"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600" aria-hidden="true"></span> Resolved</span>
+            </div>
+          </div>
+          <div id="dashboard-trend-chart"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 shadow-sm p-5">
+          <div class="mb-4">
+            <h2 class="text-base font-bold text-slate-900">Pathogen Burden Breakdown</h2>
+            <p class="text-xs text-slate-500">Cumulative suspected case load across surveillance registry</p>
+          </div>
+          <div id="dashboard-disease-breakdown" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Recent Activity Feed -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Recent Activity</h2>
+            <p class="text-xs text-slate-500">Live telemetry logged by ASHA workers, health personnel, and lab probes</p>
+          </div>
+          <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span> Live Feed
+          </span>
+        </div>
+
+        <div id="dashboard-activity-feed" class="space-y-1" role="feed" aria-label="Surveillance Activity Logs">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================================
+         PAGE 2: ALL HEALTH ALERTS (ALERT FEED)
+    ======================================================================== -->
+    <section id="section-alerts" class="page-section space-y-6" aria-label="Health Alert Feed">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">All Health Alerts</h1>
+          <p class="text-sm text-slate-600 mt-1">Filter, search, sort, and inspect water-borne disease alerts across Northeast India</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="alerts-count-badge" role="status" aria-atomic="true" class="bg-rose-100 text-rose-800 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full border border-rose-200">
+            10 Alerts Displayed
+          </span>
+          <button type="button" onclick="HealthWatchApp.exportAlertsCSV()" class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer shadow-sm">
+            <svg class="w-4 h-4 text-sky-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+            Export CSV
+          </button>
+          <button type="button" onclick="HealthWatchApp.resetDemoState()" class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-600 border border-slate-300 text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer shadow-sm" title="Restore initial dummy alerts">
+            Reset Demo
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2 text-slate-900 font-bold text-sm">
+            <svg class="w-4 h-4 text-sky-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" /></svg>
+            <span>Filter &amp; Search Surveillance Feed</span>
+          </div>
+          <button type="button" onclick="HealthWatchApp.resetAlertFilters()" class="text-xs font-bold text-sky-700 hover:text-sky-900 hover:underline cursor-pointer">
+            &circlearrowright; Reset All Filters
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Text Search -->
+          <div>
+            <label for="filter-search" class="block text-xs font-bold text-slate-700 mb-1.5">Search</label>
+            <input type="search" id="filter-search" oninput="HealthWatchApp.applyAlertFilters()" placeholder="Village, ID, disease..." class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-800 placeholder-slate-400" />
+          </div>
+
+          <!-- District Filter -->
+          <div>
+            <label for="filter-district" class="block text-xs font-bold text-slate-700 mb-1.5">District</label>
+            <select id="filter-district" onchange="HealthWatchApp.applyAlertFilters()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium">
+              <option value="">All Districts</option>
+              <option value="East Khasi Hills">East Khasi Hills</option>
+              <option value="West Garo Hills">West Garo Hills</option>
+              <option value="Dimapur">Dimapur</option>
+              <option value="Imphal East">Imphal East</option>
+              <option value="Aizawl">Aizawl</option>
+            </select>
+          </div>
+
+          <!-- Severity Filter -->
+          <div>
+            <label for="filter-severity" class="block text-xs font-bold text-slate-700 mb-1.5">Severity</label>
+            <select id="filter-severity" onchange="HealthWatchApp.applyAlertFilters()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium">
+              <option value="">All</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+
+          <!-- Status Filter -->
+          <div>
+            <label for="filter-status" class="block text-xs font-bold text-slate-700 mb-1.5">Status</label>
+            <select id="filter-status" onchange="HealthWatchApp.applyAlertFilters()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-800 font-medium">
+              <option value="">All</option>
+              <option value="Active">Active</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alert Feed Data Table -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm" aria-label="Health alerts registry table">
+            <thead class="bg-[#1e3a5f] text-white text-xs uppercase tracking-wider font-bold">
+              <tr>
+                <th scope="col" class="px-4 py-3.5">Alert ID</th>
+                <th scope="col" class="px-4 py-3.5">Village</th>
+                <th scope="col" class="px-4 py-3.5 hidden md:table-cell">District</th>
+                <th scope="col" class="px-4 py-3.5">Disease</th>
+                <th scope="col" class="px-4 py-3.5 sort-header" onclick="HealthWatchApp.sortAlertsBy('severity')" title="Sort by severity">Severity &#x21C5;</th>
+                <th scope="col" class="px-4 py-3.5 hidden sm:table-cell sort-header" onclick="HealthWatchApp.sortAlertsBy('cases')" title="Sort by case count">Cases &#x21C5;</th>
+                <th scope="col" class="px-4 py-3.5 hidden lg:table-cell sort-header" onclick="HealthWatchApp.sortAlertsBy('date')" title="Sort by reported date">Reported Date &#x21C5;</th>
+                <th scope="col" class="px-4 py-3.5">Status</th>
+                <th scope="col" class="px-4 py-3.5 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="alerts-table-body" class="divide-y divide-slate-100 text-slate-700">
+              <!-- Populated by app.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Empty State -->
+        <div id="alerts-empty-state" class="hidden py-12 text-center text-slate-500">
+          <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <p class="font-bold text-slate-700">No surveillance alerts match the selected criteria.</p>
+          <p class="text-xs text-slate-400 mt-1">Try widening your filters to show all districts or status flags.</p>
+          <button type="button" onclick="HealthWatchApp.resetAlertFilters()" class="mt-4 px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-lg cursor-pointer">
+            Reset Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================================
+         PAGE 3: VILLAGE HEALTH PROFILE
+    ======================================================================== -->
+    <section id="section-villages" class="page-section space-y-6" aria-label="Village Health Profiles">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Village Health Profile</h1>
+          <p class="text-sm text-slate-600 mt-1">Water potability benchmarks (BIS 10500:2012), assigned personnel, and localized case history</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5 flex-shrink-0 no-print">
+          <div class="w-full sm:w-72">
+            <label for="village-selector" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Select Village</label>
+            <select id="village-selector" onchange="HealthWatchApp.renderVillageProfile(this.value)" class="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm font-bold text-slate-800 shadow-sm cursor-pointer">
+              <option value="0">Mawlai &mdash; East Khasi Hills (Meghalaya)</option>
+              <option value="1">Tura Block-B &mdash; West Garo Hills (Meghalaya)</option>
+              <option value="2">Chumoukedima &mdash; Dimapur (Nagaland)</option>
+              <option value="3">Singjamei &mdash; Imphal East (Manipur)</option>
+              <option value="4">Falkawn &mdash; Aizawl (Mizoram)</option>
+            </select>
+          </div>
+          <button type="button" onclick="window.print()" class="px-3.5 py-2.5 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold text-slate-700 shadow-sm cursor-pointer inline-flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+            Print Brief
+          </button>
+        </div>
+      </div>
+
+      <!-- Village Info Cards Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Population</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="vp-population" class="text-2xl font-extrabold text-slate-900">8,420</span>
+            <span class="text-xs text-slate-600">residents</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">Rural Panchayat Registry</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Water Source Type</span>
+          <div id="vp-source" class="mt-2 text-base font-extrabold text-slate-900 leading-snug">Deep Borewell + Piped Grid</div>
+          <p class="text-xs text-slate-500 mt-1">Community distribution grid</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Last Inspection Date</span>
+          <div id="vp-inspection" class="mt-2 text-base font-extrabold text-slate-900">Oct 09, 2026</div>
+          <p class="text-xs text-emerald-700 font-semibold mt-1">Field sample verified</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Health Worker Assigned</span>
+          <div id="vp-worker" class="mt-2 text-base font-extrabold text-slate-900 truncate">Dr. Pynshngain Lyngdoh</div>
+          <p class="text-xs text-slate-500 mt-1">Sub-center Primary Health Unit</p>
+        </div>
+      </div>
+
+      <!-- Water Quality Indicators -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Water Quality Indicators</h2>
+            <p class="text-xs text-slate-500">Parameters benchmarked against Bureau of Indian Standards (BIS 10500:2012)</p>
+          </div>
+          <span class="text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-3 py-1 rounded-full">Automated Sensor &amp; Lab Telemetry</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="wq-cards-container">
+          <!-- Populated by charts.js -->
+        </div>
+      </div>
+
+      <!-- Recent Cases Table -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Recent Cases</h2>
+            <p class="text-xs text-slate-500">Last 5 clinical reports logged in this village</p>
+          </div>
+          <span id="vp-village-badge" class="bg-sky-50 text-sky-800 text-xs font-bold px-3 py-1 rounded-full border border-sky-100">
+            Mawlai
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm" aria-label="Village recent cases table">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider font-bold border-b border-slate-100">
+              <tr>
+                <th class="px-4 py-3">Case ID</th>
+                <th class="px-4 py-3">Disease</th>
+                <th class="px-4 py-3 hidden sm:table-cell">Reported By</th>
+                <th class="px-4 py-3">Date</th>
+                <th class="px-4 py-3">Status</th>
+              </tr>
+            </thead>
+            <tbody id="vp-cases-tbody" class="divide-y divide-slate-100 text-slate-700">
+              <!-- Populated by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================================
+         PAGE 4: REPORT SUBMISSION FORM
+    ======================================================================== -->
+    <section id="section-report" class="page-section max-w-3xl mx-auto space-y-6" aria-label="Report a Health Concern">
+      <div class="border-b border-slate-200 pb-4 text-center sm:text-left">
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Report a Health Concern</h1>
+        <p class="text-sm text-slate-600 mt-1">Help us track and respond to health threats in your community</p>
+      </div>
+
+      <!-- Form Container -->
+      <div id="report-form-container" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <form id="health-report-form" onsubmit="HealthWatchApp.handleReportSubmit(event)" novalidate class="space-y-5">
+
+          <!-- Validation Alert Banner -->
+          <div id="form-error-alert" class="hidden bg-rose-50 border-l-4 border-rose-600 p-4 rounded-r-lg text-sm text-rose-800" role="alert" aria-live="polite">
+            <div class="flex items-start gap-2">
+              <svg class="w-5 h-5 text-rose-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" /></svg>
+              <div>
+                <p class="font-bold">Required Information Missing</p>
+                <p class="text-xs mt-0.5" id="form-error-message">Please fill out all required fields before submitting.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Reporter Name -->
+            <div>
+              <label for="inp-reporter-name" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Reporter Name <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="inp-reporter-name" required placeholder="Full Name (e.g., Anjali Sharma)" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400" />
+            </div>
+
+            <!-- Role -->
+            <div>
+              <label for="inp-reporter-role" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Role <span class="text-rose-500">*</span>
+              </label>
+              <select id="inp-reporter-role" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm text-slate-800">
+                <option value="">&mdash; Select Role &mdash;</option>
+                <option value="Health Worker">Health Worker</option>
+                <option value="ASHA Worker">ASHA Worker</option>
+                <option value="Citizen">Citizen</option>
+              </select>
+            </div>
+
+            <!-- Village -->
+            <div>
+              <label for="inp-village" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Village <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="inp-village" required placeholder="e.g., Mawlai" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400" />
+            </div>
+
+            <!-- District -->
+            <div>
+              <label for="inp-district" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                District <span class="text-rose-500">*</span>
+              </label>
+              <select id="inp-district" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm text-slate-800">
+                <option value="">&mdash; Select District &mdash;</option>
+                <option value="East Khasi Hills">East Khasi Hills</option>
+                <option value="West Garo Hills">West Garo Hills</option>
+                <option value="Dimapur">Dimapur</option>
+                <option value="Imphal East">Imphal East</option>
+                <option value="Aizawl">Aizawl</option>
+              </select>
+            </div>
+
+            <!-- Disease Suspected -->
+            <div>
+              <label for="inp-disease" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Disease Suspected <span class="text-rose-500">*</span>
+              </label>
+              <select id="inp-disease" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm text-slate-800">
+                <option value="">&mdash; Select Disease &mdash;</option>
+                <option value="Cholera">Cholera</option>
+                <option value="Typhoid">Typhoid</option>
+                <option value="Dysentery">Dysentery</option>
+                <option value="Hepatitis A">Hepatitis A</option>
+                <option value="Diarrhea">Diarrhea</option>
+                <option value="Unknown">Unknown</option>
+              </select>
+            </div>
+
+            <!-- Severity -->
+            <div>
+              <label for="inp-severity" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Severity <span class="text-rose-500">*</span>
+              </label>
+              <select id="inp-severity" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm text-slate-800">
+                <option value="">&mdash; Select Severity &mdash;</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+
+            <!-- Number of Cases Observed -->
+            <div>
+              <label for="inp-cases-count" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Number of Cases Observed <span class="text-rose-500">*</span>
+              </label>
+              <input type="number" id="inp-cases-count" required min="1" max="500" placeholder="e.g., 5" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400" />
+            </div>
+
+            <!-- Date of Observation -->
+            <div>
+              <label for="inp-date" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Date of Observation <span class="text-rose-500">*</span>
+              </label>
+              <input type="date" id="inp-date" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm text-slate-800" />
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div>
+            <label for="inp-description" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+              Description <span class="text-rose-500">*</span>
+            </label>
+            <textarea id="inp-description" required rows="4" placeholder="Describe symptoms observed, affected age groups, nearby water source concerns, and recent rainfall or flooding..." class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 resize-y"></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-2">
+            <button type="submit" id="btn-submit-report" class="w-full bg-[#1e3a5f] hover:bg-[#12253f] active:bg-[#0c1a2e] text-white font-bold py-3.5 px-6 rounded-xl transition duration-150 shadow-md flex items-center justify-center gap-2 cursor-pointer text-base">
+              <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
+              <span>Submit Health Report</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Success Confirmation Card -->
+      <div id="report-success-view" class="hidden bg-white rounded-2xl p-8 sm:p-12 border border-emerald-200 shadow-sm text-center space-y-5" role="status" aria-live="polite">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full mx-auto flex items-center justify-center shadow-inner">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+        </div>
+
+        <div class="space-y-2">
+          <span class="inline-block px-3 py-1 bg-emerald-50 text-emerald-800 text-xs font-bold rounded-full border border-emerald-200">
+            Surveillance Entry Logged
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Report submitted successfully.</h2>
+          <p class="text-sm text-slate-600 max-w-md mx-auto">Authorities have been notified. Reference ID: <strong id="generated-ref-id" class="font-mono text-[#1e3a5f]">RPT-8421</strong></p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button type="button" onclick="HealthWatchApp.resetReportFormView()" class="px-6 py-2.5 bg-[#1e3a5f] hover:bg-[#12253f] text-white text-sm font-bold rounded-xl transition cursor-pointer shadow-sm">
+            Submit Another Report
+          </button>
+          <button type="button" onclick="HealthWatchApp.switchTab('alerts')" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold rounded-xl transition cursor-pointer">
+            View in Alert Feed &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- =========================================================================
+       ALERT DETAILS MODAL DIALOG
+  ========================================================================== -->
+  <div id="alert-modal" class="modal-overlay fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none modal-closed" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-7 space-y-5" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between border-b border-slate-100 pb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modal-ref-badge" class="bg-slate-100 text-slate-700 text-xs font-mono font-bold px-2 py-0.5 rounded">ALT-2601</span>
+            <span id="modal-severity-badge" class="bg-rose-100 text-rose-800 text-xs font-bold px-2.5 py-0.5 rounded-full">High Severity</span>
+            <span id="modal-status-badge"></span>
+          </div>
+          <h2 id="modal-title" class="text-xl font-bold text-slate-900 mt-1.5">Alert Details</h2>
+        </div>
+        <button type="button" onclick="HealthWatchApp.closeAlertModal()" aria-label="Close modal dialog" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl text-xs">
+        <div>
+          <span class="text-slate-400 font-bold uppercase tracking-wider block">District</span>
+          <span id="modal-district" class="font-bold text-slate-800 text-sm mt-0.5 block">-</span>
+        </div>
+        <div>
+          <span class="text-slate-400 font-bold uppercase tracking-wider block">Disease</span>
+          <span id="modal-disease" class="font-bold text-rose-700 text-sm mt-0.5 block">-</span>
+        </div>
+        <div>
+          <span class="text-slate-400 font-bold uppercase tracking-wider block">Cases</span>
+          <span id="modal-cases" class="font-bold text-slate-800 text-sm mt-0.5 block">-</span>
+        </div>
+        <div>
+          <span class="text-slate-400 font-bold uppercase tracking-wider block">Date</span>
+          <span id="modal-date" class="font-bold text-slate-800 text-sm mt-0.5 block">-</span>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-600">
+        <span class="font-bold text-slate-700">Reported By:</span>
+        <span id="modal-reporter" class="ml-1 text-slate-800 font-medium">-</span>
+      </div>
+
+      <div class="space-y-1.5">
+        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Description &amp; Hydro-Observations</h3>
+        <p id="modal-desc" class="text-sm text-slate-700 bg-slate-50 border border-slate-100 p-3.5 rounded-xl leading-relaxed">-</p>
+      </div>
+
+      <div class="space-y-1.5">
+        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Field Containment Actions</h3>
+        <p id="modal-action" class="text-sm text-sky-950 bg-sky-50 border border-sky-100 p-3.5 rounded-xl leading-relaxed font-medium">-</p>
+      </div>
+
+      <div class="pt-2 flex flex-wrap justify-between items-center gap-2 border-t border-slate-100">
+        <button type="button" id="modal-toggle-status-btn" onclick="HealthWatchApp.toggleCurrentAlertStatus()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition cursor-pointer">
+          Mark as Resolved
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="modal-inspect-village-btn" onclick="HealthWatchApp.inspectModalVillage()" class="px-4 py-2.5 bg-[#1e3a5f] hover:bg-[#12253f] text-white text-xs font-bold rounded-lg transition cursor-pointer">
+            Inspect Village Data &rarr;
+          </button>
+          <button type="button" onclick="HealthWatchApp.closeAlertModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition cursor-pointer">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================================
+       TOAST NOTIFICATION BANNER
+  ========================================================================== -->
+  <div id="toast-container" class="toast-banner fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-xs font-bold opacity-0 translate-y-4 pointer-events-none" role="status" aria-live="polite">
+    <svg id="toast-icon" class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+    <span id="toast-message">Action completed.</span>
+  </div>
+
+
+  <!-- =========================================================================
+       FOOTER
+  ========================================================================== -->
+  <footer class="bg-[#12253f] text-slate-300 border-t border-sky-950 mt-12 py-8 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+      <div class="space-y-1">
+        <div class="flex items-center justify-center md:justify-start gap-2 flex-wrap">
+          <span class="text-base font-bold text-white">SIH 2026 | Smart India Hackathon | Ministry of Health &amp; Family Welfare, Government of India</span>
+          <span class="bg-sky-500/20 text-sky-300 text-xs px-2 py-0.5 rounded font-mono font-semibold">SIH26-01</span>
+        </div>
+        <p class="text-xs text-slate-400">Smart Community Health Monitoring and Early Warning System for Water-Borne Diseases in Rural Northeast India</p>
+      </div>
+
+      <div class="text-xs text-slate-400 space-y-1">
+        <p>&copy; 2026 HealthWatch NE Surveillance Portal</p>
+        <p class="text-slate-500">Accessible design conforming to WCAG 2.1 AA Standards</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modular Application Scripts (Classic script tags for full file:// & HTTP compatibility) -->
+  <script defer src="./src/data/mockData.js"></script>
+  <script defer src="./src/js/store.js"></script>
+  <script defer src="./src/js/charts.js"></script>
+  <script defer src="./src/js/app.js"></script>
+</body>
+</html>

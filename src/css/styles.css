@@ -1,0 +1,210 @@
+/* ==========================================================================
+   HealthWatch NE — Accessible Healthcare & Civic Surveillance Design Tokens
+   Conforming to WCAG 2.1 AA Standards & UI/UX Pro Max Guidelines
+   ========================================================================== */
+
+:root {
+  --color-primary: #1e3a5f;
+  --color-primary-dark: #12253f;
+  --color-primary-light: #2a5284;
+  --color-accent: #0284c7;
+  --color-surface: #f1f5f9;
+  --color-card: #ffffff;
+  --color-border: #e2e8f0;
+  --focus-ring: 0 0 0 3px rgba(2, 132, 199, 0.45);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--color-surface);
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+/* Accessibility Skip Link */
+.skip-to-content {
+  position: absolute;
+  top: -48px;
+  left: 12px;
+  background: var(--color-accent);
+  color: #ffffff;
+  padding: 8px 16px;
+  z-index: 9999;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  transition: top 0.2s ease;
+}
+
+.skip-to-content:focus {
+  top: 12px;
+  outline: 3px solid #ffffff;
+}
+
+/* Page Switching Transitions */
+.page-section {
+  display: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.22s ease-out, transform 0.22s ease-out;
+}
+
+.page-section.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Navigation Buttons with Active Indicator */
+.nav-btn {
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-btn.active-tab {
+  background-color: rgba(255, 255, 255, 0.16);
+  font-weight: 700;
+}
+
+.nav-btn.active-tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 12px;
+  right: 12px;
+  height: 3px;
+  background-color: #38bdf8;
+  border-radius: 3px 3px 0 0;
+}
+
+/* Interactive Cards */
+.pro-card {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.pro-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(30, 58, 95, 0.09), 0 8px 10px -6px rgba(30, 58, 95, 0.05);
+}
+
+/* Accessible Focus States */
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-accent) !important;
+}
+
+/* Invalid Form Field Indicator */
+.field-invalid {
+  border-color: #e11d48 !important;
+  background-color: #fff1f2 !important;
+}
+
+/* Modal Transitions */
+.modal-overlay {
+  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-dialog {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+}
+
+.modal-open .modal-dialog {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.modal-closed .modal-dialog {
+  transform: scale(0.95) translateY(10px);
+  opacity: 0;
+}
+
+/* Toast Notification */
+.toast-banner {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+
+/* Sortable Table Header */
+.sort-header {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease;
+}
+
+.sort-header:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Subtle Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print Stylesheet for Village & Surveillance Briefs */
+@media print {
+  header,
+  footer,
+  .no-print,
+  #toast-container,
+  #alert-modal {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .page-section.active {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .pro-card,
+  .bg-white {
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+  }
+}

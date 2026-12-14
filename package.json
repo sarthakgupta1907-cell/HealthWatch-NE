@@ -1,0 +1,28 @@
+{
+  "name": "healthwatch-ne",
+  "version": "1.0.0",
+  "description": "Smart Community Health Monitoring and Early Warning System for Water-Borne Diseases in Rural Northeast India (SIH 2026 - SIH26-01)",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "test": "python tests/validate.py"
+  },
+  "keywords": [
+    "smart-india-hackathon",
+    "sih-2026",
+    "public-health",
+    "water-borne-diseases",
+    "early-warning-system",
+    "northeast-india",
+    "accessibility",
+    "wcag",
+    "tailwindcss",
+    "frontend"
+  ],
+  "author": "Niraj Gupta",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/<your-username>/healthwatch-ne.git"
+  }
+}
