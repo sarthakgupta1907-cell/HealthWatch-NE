@@ -21,8 +21,9 @@
   ],
   "author": "Niraj Gupta",
   "license": "MIT",
+  "homepage": "https://sarthakgupta1907-cell.github.io/HealthWatch-NE/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/<your-username>/healthwatch-ne.git"
+    "url": "https://github.com/sarthakgupta1907-cell/HealthWatch-NE.git"
   }
 }

@@ -1,9 +1,12 @@
 # HealthWatch NE — Smart Community Health Monitoring & Early Warning System
 
 [![SIH 2026](https://img.shields.io/badge/SIH%202026-SIH26--01-1e3a5f?style=flat-square)](https://sih.gov.in/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square)](https://sarthakgupta1907-cell.github.io/HealthWatch-NE/)
 [![Accessibility](https://img.shields.io/badge/WCAG%202.1-AA%20Compliant-059669?style=flat-square)](#accessibility--ux)
 [![Zero Build](https://img.shields.io/badge/Frontend-HTML5%20%2B%20Tailwind%20%2B%20Vanilla%20JS-0284c7?style=flat-square)](#tech-stack)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate?style=flat-square)](LICENSE)
+
+> **Live Demo:** [https://sarthakgupta1907-cell.github.io/HealthWatch-NE/](https://sarthakgupta1907-cell.github.io/HealthWatch-NE/)
 
 A civic-grade, accessibility-first frontend web application built for **Smart India Hackathon 2026 (Problem Code: `SIH26-01`)** to monitor water-borne disease outbreaks (Cholera, Typhoid, Dysentery, Hepatitis A, Acute Diarrhea) and hydro-chemical water quality across rural communities in **Northeast India**.
 
@@ -97,8 +100,8 @@ Because the frontend uses standard modular scripts without a bundler, it runs di
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/healthwatch-ne.git
-cd healthwatch-ne
+git clone https://github.com/sarthakgupta1907-cell/HealthWatch-NE.git
+cd HealthWatch-NE
 
 # 2. Run automated integrity checks
 python tests/validate.py
